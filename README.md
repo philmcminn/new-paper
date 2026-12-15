@@ -157,6 +157,22 @@ pdflatex paper
 If you have not got any references defined, `bibtex *.aux` will produce
 an error. So you just need to run `pdflatex paper` in the first instance. 
 
+Rather than do all of the above, which can get rather tedious, it's usually
+easier to use `latexmk` instead. This tool is packaged with most LaTeX
+distributions and can be used as follows:
+
+```
+latexmk -pdf paper
+```
+
+`latexmk` is a useful tool that can be used in a variety of ways:
+
+* `latexmk -C` - remove all build files (including the built PDF - use `-c` to remove only temporary files).
+* `latexmk -pdf -pv paper` - build the paper and view in a PDF viewer.
+* `latexmk -pdf -pvc paper` - build, view, and continuously re-build if files change (add `view=none` to turn off launching of the viewer).
+
+For more options, see this [guide on `latexmk`](https://mgeier.github.io/latexmk.html).
+
 ## 5. Sections of the Paper and What Goes In Them
 
 Each .tex file in `new-paper` corresponds to part of the paper and includes
@@ -343,6 +359,12 @@ See, the following links, for example:
   Documents](https://github.com/dspinellis/latex-advice), extensive guidance on
   LaTeX style, by Diomidis Spinellis.
 
+* [Academic Writing in LaTeX: Best and Worst Practices](https://yegor256.github.io/latex-best-practices/main.pdf),
+  by Yegor Bugayenko
+
+* [Draft Guidelines for My Students on Writing Software Engineering Research Papers](https://cragkhit.github.io/files/harman-writing-advice.pdf),
+  some excellent advice on writing papers by Mark Harman. 
+
 * [Things I Keep Repeating About
   Writing](https://clegoues.wordpress.com/2016/08/23/things-i-keep-repeating-about-writing/),
   an excellent blog post by Claire Le Goues that covers more aspects and tips
@@ -416,10 +438,6 @@ To do this you can use [git submodules](https://git-scm.com/book/en/v2/Git-Tools
 git submodule add [bib repo url] bibtex/your-bibliography
 ```
 
-Having your bibliography set up you should be able to build your paper using:
-```
-pdflatex paper
-bibtex *.aux
-pdflatex paper
-pdflatex paper
-```
+Having your bibliography set up you should be able to build your paper using the instructions 
+in [Section 4](#4-building-papers-at-the-terminal).
+
